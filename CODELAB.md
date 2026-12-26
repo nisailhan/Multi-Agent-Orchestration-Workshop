@@ -14,6 +14,8 @@ Bu codelab'in sonunda, öğrenmek istediğin konuyu araştıran, haftalık plan 
 
 **Gerekenler:** bilgisayar, Chrome, kişisel `@gmail.com` hesabı, telefon. Bilgisayarına bir şey kurmayacaksın; her şey Cloud Shell'de çalışıyor.
 
+> Her agent için denenecek sorular: [PROMPTLAR.md](PROMPTLAR.md)
+
 > Takıldığın bölümde `cozum/` klasöründeki hazır kodu kullanıp devam edebilirsin.
 
 ---
@@ -118,6 +120,8 @@ Bir agent üç parçadan oluşur: **model**, **talimat** ve **araçlar**.
 
 ✅ **Kontrol:** Yanıt artık arama sonuçlarına dayanıyor ve altında arama önerileri görünüyor.
 
+**Daha fazla dene:** [Adım 1 promptları](PROMPTLAR.md#adım-1-adim1_tek_agent)
+
 **Düşün:** Bu agent hem araştırıyor hem öneriyor. Bir de plan yapmasını, bütçeyi denetlemesini isteseydik talimat nasıl görünürdü?
 
 ---
@@ -168,6 +172,8 @@ Yeniden başlat, `adim2_takim`'ı seç ve sor:
 ✅ **Kontrol:** Trace'te hem `arastirmaci` hem `planlayici` var.
 
 **Dene:** Aynı soruyu iki ayrı oturumda daha sor. Çağrı sırası ve sayısı hep aynı mı? Burada akışa **LLM karar veriyor**. Esnek, ama her seferinde aynı yolu izleyeceğinin garantisi yok.
+
+**Daha fazla dene:** [Adım 2 promptları](PROMPTLAR.md#adım-2-adim2_takim)
 
 ---
 
@@ -260,6 +266,8 @@ Aynı soruyu sor. Plan gelince önce bir değişiklik iste ("2. haftaya video a�
 > ⚠️ Yanıtını planın altındaki **"Enter your response..."** kutusuna yaz. En alttaki ana mesaj kutusu workflow'u baştan başlatır.
 
 ✅ **Kontrol:** "Planın hazır!" mesajını gördün.
+
+**Daha fazla dene:** [Adım 3 promptları](PROMPTLAR.md#adım-3-adim3_workflow)
 
 ### Hangisini ne zaman kullanmalı?
 
