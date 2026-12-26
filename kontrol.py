@@ -9,7 +9,9 @@ from google import genai
 load_dotenv()
 model = os.environ["MODEL"]
 try:
-    yanit = genai.Client().models.generate_content(
+    # Değişkende tutulmazsa Python istemciyi istek bitmeden kapatır.
+    istemci = genai.Client()
+    yanit = istemci.models.generate_content(
         model=model, contents="Yalnızca 'merhaba' yaz."
     )
 except Exception as e:  # noqa: BLE001  (katılımcıya kısa hata göster)

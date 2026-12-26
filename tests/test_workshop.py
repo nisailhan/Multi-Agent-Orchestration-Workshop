@@ -7,11 +7,15 @@ import asyncio
 import filecmp
 import importlib
 import json
+import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from types import ModuleType as types_modulu
 
@@ -164,6 +168,46 @@ class WorkshopTest(unittest.TestCase):
             for adim in ADIMLAR:
                 with self.subTest(f"{klasor}/{adim}"):
                     self.assertTrue(yukle(klasor, adim).root_agent.name)
+
+    def test_kontrol_istegi_gonderir(self):
+        """İstemci erken kapanırsa istek sunucuya hiç ulaşmaz."""
+        gelen = []
+
+        class Sunucu(BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                gelen.append(self.path)
+                govde = json.dumps(
+                    {"candidates": [{"content": {"parts": [{"text": "merhaba"}]}}]}
+                ).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(govde)))
+                self.end_headers()
+                self.wfile.write(govde)
+
+            def log_message(self, *_):
+                pass
+
+        with HTTPServer(("127.0.0.1", 0), Sunucu) as sunucu:
+            threading.Thread(target=sunucu.serve_forever, daemon=True).start()
+            sonuc = subprocess.run(
+                [sys.executable, str(KOK / "kontrol.py")],
+                capture_output=True,
+                text=True,
+                timeout=60,
+                env={
+                    **os.environ,
+                    "MODEL": "sahte",
+                    "GOOGLE_API_KEY": "sahte",
+                    "GOOGLE_GENAI_USE_ENTERPRISE": "0",
+                    "GOOGLE_GEMINI_BASE_URL": f"http://127.0.0.1:{sunucu.server_port}",
+                },
+            )
+            sunucu.shutdown()
+        self.assertEqual(sonuc.returncode, 0, sonuc.stdout + sonuc.stderr)
+        self.assertIn("merhaba", sonuc.stdout)
+        self.assertEqual(len(gelen), 1)
 
     def test_ortak_dosyalar_ayni(self):
         for ad in ("nodes.py", "schemas.py", "uzmanlar.py"):
