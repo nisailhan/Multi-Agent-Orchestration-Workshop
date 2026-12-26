@@ -5,7 +5,6 @@ ADK 2 ile kişisel öğrenme planı hazırlayan bir agent takımı kurup Cloud R
 | Dosya | Kimin için |
 |---|---|
 | [CODELAB.md](CODELAB.md) | Katılımcı: adım adım uygulama |
-| [EGITMEN.md](EGITMEN.md) | Eğitmen: hazırlık, akış, anlatım, sorun giderme |
 | `agents/` | Başlangıç kodu. Katılımcı TODO'ların altındaki satırların yorumunu kaldırır; bu haliyle de çalışır |
 | `cozum/` | Tamamlanmış kod |
 | `setup.sh`, `deploy.sh`, `cleanup.sh` | Kurulum, yayın, temizlik |
